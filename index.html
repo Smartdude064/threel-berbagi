@@ -58,7 +58,7 @@
                 
                 <!-- Mission Statement -->
                 <div class="bg-primary-darker rounded-xl p-6 mb-8 shadow-lg">
-                    <h2 class="text-2xl font-bold mb-2">Misi Kami</h2>
+                    <h2 class="text-xl md:text-2xl font-bold mb-2">Misi Kami</h2>
                     <p class="text-light/90">
                         Kami dari Komunitas ThreeL menginisiasi program ini untuk menyalurkan buku bacaan berkualitas kepada anak-anak di panti asuhan dan sekolah dasar di wilayah Bandung yang memiliki keterbatasan akses. Kami percaya, satu buku dapat menjadi awal dari mimpi besar yang akan mengubah hidup mereka.
                     </p>
@@ -69,7 +69,7 @@
                     <div class="flex justify-between items-end mb-2">
                         <div>
                             <p class="text-sm text-dark/70">Terkumpul</p>
-                            <p id="current-amount" class="text-3xl font-bold">Rp 0</p>
+                            <p id="current-amount" class="text-2xl md:text-3xl font-bold">Rp 0</p>
                         </div>
                         <p class="text-sm text-dark/70">Target: <span id="goal-amount" class="font-semibold">Rp 1.000.000</span></p>
                     </div>
@@ -78,15 +78,15 @@
                     </div>
                     <div class="flex justify-between mt-4 text-sm font-medium">
                         <div class="text-center">
-                            <p id="donors-count" class="text-2xl font-bold">0</p>
+                            <p id="donors-count" class="text-xl md:text-2xl font-bold">0</p>
                             <p class="text-dark/60">Donatur</p>
                         </div>
                          <div class="text-center">
-                            <p id="books-count" class="text-2xl font-bold">0</p>
+                            <p id="books-count" class="text-xl md:text-2xl font-bold">0</p>
                             <p class="text-dark/60">Buku Terkumpul</p>
                         </div>
                         <div class="text-center">
-                            <p id="tryout-status" class="text-2xl font-bold text-red-500">Belum</p>
+                            <p id="tryout-status" class="text-xl md:text-2xl font-bold text-red-500">Belum</p>
                             <p class="text-dark/60">Perolehan Try Out</p>
                         </div>
                     </div>
@@ -94,14 +94,14 @@
 
                 <!-- Donation Form Section -->
                 <div id="donate-section" class="bg-secondary text-dark rounded-xl p-6 shadow-lg">
-                    <h3 class="text-2xl font-bold mb-2 text-center">Pilih Nominal Donasi</h3>
+                    <h3 class="text-xl md:text-2xl font-bold mb-2 text-center">Pilih Nominal Donasi</h3>
                     <p class="text-center text-dark/80 mb-4">Setiap donasi Rp50.000 akan kami konversikan menjadi 1 buku baru.</p>
-                    <div class="grid grid-cols-3 gap-3 mb-4">
-                        <button onclick="selectAmount(5000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition">Rp 5.000</button>
-                        <button onclick="selectAmount(10000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition">Rp 10.000</button>
-                        <button onclick="selectAmount(20000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition">Rp 20.000</button>
-                        <button onclick="selectAmount(50000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition">Rp 50.000</button>
-                        <button onclick="selectAmount(100000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition">Rp 100.000</button>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+                        <button onclick="selectAmount(5000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition text-sm sm:text-base">Rp 5.000</button>
+                        <button onclick="selectAmount(10000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition text-sm sm:text-base">Rp 10.000</button>
+                        <button onclick="selectAmount(20000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition text-sm sm:text-base">Rp 20.000</button>
+                        <button onclick="selectAmount(50000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition text-sm sm:text-base">Rp 50.000</button>
+                        <button onclick="selectAmount(100000)" class="donation-amount-btn bg-white p-3 rounded-lg font-semibold border border-gray-300 hover:border-accent hover:bg-accent-light transition text-sm sm:text-base">Rp 100.000</button>
                     </div>
                     <div>
                         <label for="custom-amount" class="block text-sm font-medium text-gray-700 mb-1">Atau masukkan nominal lain (Rp)</label>
@@ -136,7 +136,7 @@
     <!-- Modal Container -->
     <div id="modal-container" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
         <div class="bg-secondary rounded-xl p-8 text-dark max-w-md w-full shadow-2xl transform transition-all scale-95 opacity-0" id="modal-content">
-            <h3 id="modal-title" class="text-2xl font-bold mb-4 text-center"></h3>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold mb-4 text-center"></h3>
             <div id="modal-body" class="mb-6 text-sm"></div>
             <div id="modal-footer" class="flex justify-center space-x-4"></div>
         </div>
@@ -144,7 +144,6 @@
 
     <script>
         // --- CONFIGURATION ---
-        // TODO: Ganti dengan URL Web App dari Google Apps Script Anda
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuXBmYShi533AlCgXMoAJgCKQ4tGF-dRZ7bXDv6eWATVW_u05n0ucTwmIX3JURL6zw/exec"; 
 
         // --- DATA (Data awal) ---
@@ -204,16 +203,16 @@
                 donorsData.forEach(donor => {
                     const donorDiv = document.createElement('div');
                     donorDiv.className = 'flex items-center';
-                    const initial = donor.name === "Anonim" ? 'A' : donor.name.charAt(0);
+                    const initial = donor.name === "Anonim" ? 'A' : donor.name.charAt(0).toUpperCase();
                     donorDiv.innerHTML = `
-                        <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center mr-4">
+                        <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center mr-4 flex-shrink-0">
                             <span class="text-dark font-bold text-lg">${initial}</span>
                         </div>
                         <div>
                             <p class="font-semibold text-light">${donor.name} berdonasi <span class="text-white">${formatRupiah(donor.amount)}</span></p>
                             <p class="text-sm text-light/70">${donor.time}</p>
                         </div>`;
-                    donorsList.prepend(donorDiv); // Prepend to show newest first
+                    donorsList.appendChild(donorDiv);
                 });
             }
         }
@@ -234,7 +233,7 @@
                 const data = await response.json();
 
                 if (data && Array.isArray(data.donations)) {
-                    donorsData = data.donations.map(d => ({...d, time: new Date(d.time).toLocaleString('id-ID')}));
+                    donorsData = data.donations.map(d => ({...d, time: new Date(d.time).toLocaleString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}));
                     currentDonation = donorsData.reduce((total, donor) => total + donor.amount, 0);
                 } else {
                     donorsData = [];
@@ -257,7 +256,7 @@
             customAmountInput.value = amount;
             donationAmountBtns.forEach(btn => {
                 btn.classList.remove('bg-accent-light', 'border-accent');
-                if (btn.textContent.includes(amount.toLocaleString('id-ID'))) {
+                if (parseFloat(btn.textContent.replace(/[^0-9]/g, '')) === amount) {
                    btn.classList.add('bg-accent-light', 'border-accent');
                 }
             });
@@ -419,4 +418,3 @@
     </script>
 </body>
 </html>
-
