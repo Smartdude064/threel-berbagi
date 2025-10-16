@@ -148,7 +148,7 @@
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuXBmYShi533AlCgXMoAJgCKQ4tGF-dRZ7bXDv6eWATVW_u05n0ucTwmIX3JURL6zw/exec"; 
 
         // --- DATA (Data awal) ---
-        let mockDonors = [];
+        let donorsData = [];
 
         // --- DOM Elements ---
         const progressBar = document.getElementById('progress-bar');
@@ -178,11 +178,11 @@
         }
 
         function updateProgress() {
-            const percentage = (currentDonation / goal) * 100;
+            const percentage = goal > 0 ? (currentDonation / goal) * 100 : 0;
             progressBar.style.width = `${percentage > 100 ? 100 : percentage}%`;
             currentAmountEl.textContent = formatRupiah(currentDonation);
             goalAmountEl.textContent = formatRupiah(goal);
-            donorsCount.textContent = mockDonors.length;
+            donorsCount.textContent = donorsData.length;
             booksCount.textContent = Math.floor(currentDonation / 50000);
             
             if (currentDonation >= goal) {
@@ -198,10 +198,10 @@
         
         function populateDonors() {
             donorsList.innerHTML = '';
-            if (mockDonors.length === 0) {
+            if (donorsData.length === 0) {
                  donorsList.innerHTML = '<p class="text-center text-light/70 text-sm">Jadilah donatur pertama!</p>';
             } else {
-                mockDonors.forEach(donor => {
+                donorsData.forEach(donor => {
                     const donorDiv = document.createElement('div');
                     donorDiv.className = 'flex items-center';
                     const initial = donor.name === "Anonim" ? 'A' : donor.name.charAt(0);
@@ -213,10 +213,45 @@
                             <p class="font-semibold text-light">${donor.name} berdonasi <span class="text-white">${formatRupiah(donor.amount)}</span></p>
                             <p class="text-sm text-light/70">${donor.time}</p>
                         </div>`;
-                    donorsList.prepend(donorDiv);
+                    donorsList.prepend(donorDiv); // Prepend to show newest first
                 });
             }
         }
+
+        async function loadAndDisplayData() {
+            if (!SCRIPT_URL) {
+                console.log("SCRIPT_URL not defined. Skipping data fetch.");
+                updateProgress();
+                populateDonors();
+                return;
+            }
+
+            try {
+                donorsList.innerHTML = '<p class="text-center text-light/70 text-sm">Memuat data donatur...</p>';
+
+                const response = await fetch(SCRIPT_URL);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+
+                if (data && Array.isArray(data.donations)) {
+                    donorsData = data.donations.map(d => ({...d, time: new Date(d.time).toLocaleString('id-ID')}));
+                    currentDonation = donorsData.reduce((total, donor) => total + donor.amount, 0);
+                } else {
+                    donorsData = [];
+                    currentDonation = 0;
+                }
+
+            } catch (error) {
+                console.error("Gagal mengambil data donasi:", error);
+                donorsList.innerHTML = '<p class="text-center text-red-400 text-sm">Gagal memuat data. Coba refresh halaman.</p>';
+                donorsData = [];
+                currentDonation = 0;
+            } finally {
+                updateProgress();
+                populateDonors();
+            }
+        }
+
 
         function selectAmount(amount) {
             customAmountInput.value = amount;
@@ -314,22 +349,6 @@
         }
 
         function handlePaymentConfirmation() {
-            if (!SCRIPT_URL) {
-                alert("Integrasi Google Script belum diatur. Silakan masukkan SCRIPT_URL di dalam kode.");
-                // Simulate success for UI testing without backend
-                const nameInput = document.getElementById('donor-name');
-                const isAnonymous = document.getElementById('anonymous-check').checked;
-                const donorName = isAnonymous ? "Anonim" : (nameInput.value || "Anonim");
-                
-                currentDonation += pendingDonationAmount;
-                mockDonors.push({ name: donorName, amount: pendingDonationAmount, time: "baru saja" });
-                updateProgress();
-                populateDonors();
-                customAmountInput.value = '';
-                showSuccessModal("Donasi Anda telah kami catat (simulasi). Terima kasih atas dukungan Anda!");
-                return;
-            }
-
             const nameInput = document.getElementById('donor-name');
             const isAnonymous = document.getElementById('anonymous-check').checked;
             const donorName = isAnonymous ? "Anonim" : (nameInput.value || "Anonim");
@@ -359,13 +378,10 @@
                     body: JSON.stringify(payload),
                 })
                 .then(res => res.json())
-                .then(data => {
+                .then(async data => {
                     if (data.status === "sukses") {
-                        currentDonation += pendingDonationAmount;
-                        mockDonors.push({ name: donorName, amount: pendingDonationAmount, time: "baru saja" });
-                        updateProgress();
-                        populateDonors();
                         customAmountInput.value = '';
+                        await loadAndDisplayData(); // RE-FETCH data from sheet
                         showSuccessModal("Donasi Anda telah berhasil dicatat. Terima kasih atas dukungan Anda!");
                     } else {
                         throw new Error(data.message || 'Unknown error from server');
@@ -385,7 +401,7 @@
 
         donateButton.addEventListener('click', () => {
             const amount = parseInt(customAmountInput.value);
-            if (amount && amount >= 1000) { // Ensure minimum donation
+            if (amount && amount >= 1000) {
                 showPaymentModal(amount);
             } else {
                 alert("Silakan masukkan jumlah donasi yang valid (minimal Rp 1.000).");
@@ -398,9 +414,9 @@
 
         // --- Initial Load ---
         document.addEventListener('DOMContentLoaded', () => {
-            updateProgress();
-            populateDonors();
+            loadAndDisplayData();
         });
     </script>
 </body>
 </html>
+
